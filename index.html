@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CCA-F 시험 준비 가이드</title>
+<meta name="description" content="Claude Certified Architect – Foundations (CCA-F) 비공식 학습 가이드: 도메인별 키워드 위키, 연습문제, 학습전략">
+<style>
+  :root {
+    --blue: #1F4E79; --blue-light: #2E6DA4; --bg: #F4F6FA; --card: #FFFFFF;
+    --text: #1a1a2e; --gray: #6b7280; --border: #dde3ec;
+    --green: #15803d; --red: #b91c1c; --amber: #FFF2CC;
+    --d1: #1F4E79; --d2: #0F766E; --d3: #7C3AED; --d4: #C2410C; --d5: #BE185D;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: "Malgun Gothic", "Apple SD Gothic Neo", sans-serif; background: var(--bg); color: var(--text); line-height: 1.6; }
+  header { background: var(--blue); color: #fff; padding: 14px 24px; display: flex; align-items: center; gap: 16px; position: sticky; top: 0; z-index: 10; flex-wrap: wrap; }
+  header h1 { font-size: 1.15rem; cursor: pointer; }
+  header .sub { font-size: .75rem; opacity: .75; }
+  nav { display: flex; gap: 6px; margin-left: auto; flex-wrap: wrap; align-items: center; }
+  nav button { background: rgba(255,255,255,.12); color: #fff; border: 0; padding: 7px 13px; border-radius: 7px; cursor: pointer; font-size: .82rem; font-family: inherit; }
+  nav button:hover { background: rgba(255,255,255,.25); }
+  nav button.active { background: #fff; color: var(--blue); font-weight: 700; }
+  main { max-width: 1080px; margin: 0 auto; padding: 26px 20px 40px; min-height: 70vh; }
+  footer { text-align: center; padding: 24px; font-size: .76rem; color: var(--gray); }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 20px 22px; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(16,32,64,.05); }
+  h2 { color: var(--blue); font-size: 1.25rem; margin-bottom: 12px; }
+  h3 { color: var(--blue-light); font-size: 1.02rem; margin: 14px 0 8px; }
+  .muted { color: var(--gray); font-size: .85rem; }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: .88rem; }
+  th { background: var(--blue); color: #fff; text-align: left; padding: 8px 10px; }
+  td { border: 1px solid var(--border); padding: 8px 10px; vertical-align: top; }
+  tr:nth-child(even) td { background: #f8fafc; }
+  .notice { background: var(--amber); border-radius: 8px; padding: 10px 14px; font-weight: 700; margin: 12px 0; font-size: .9rem; }
+  .badge { display: inline-block; padding: 2px 9px; border-radius: 99px; font-size: .72rem; font-weight: 700; color: #fff; margin-right: 4px; }
+  .kwlink { cursor: pointer; text-decoration: none; }
+  .kwlink:hover { filter: brightness(1.2); text-decoration: underline; }
+  .chip { display: inline-block; background: #eef4fb; color: var(--blue); border: 1px solid var(--border); border-radius: 99px; padding: 3px 12px; font-size: .78rem; margin: 3px 4px 3px 0; cursor: pointer; }
+  .chip:hover { border-color: var(--blue); background: #e0ecfa; }
+  .home-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+  .menu-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 24px; cursor: pointer; transition: all .15s; }
+  .menu-card:hover { border-color: var(--blue); box-shadow: 0 4px 14px rgba(31,78,121,.15); transform: translateY(-2px); }
+  .menu-card .icon { font-size: 1.9rem; margin-bottom: 10px; }
+  .menu-card h3 { margin: 0 0 6px; color: var(--blue); }
+  .menu-card p { font-size: .84rem; color: var(--gray); }
+  .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+  .tabs button { border: 1px solid var(--border); background: #fff; padding: 8px 14px; border-radius: 8px; cursor: pointer; font-family: inherit; font-size: .85rem; }
+  .tabs button.active { background: var(--blue); color: #fff; border-color: var(--blue); font-weight: 700; }
+  .kw-row { border-bottom: 1px solid var(--border); padding: 10px 4px; display: flex; gap: 14px; align-items: flex-start; }
+  .kw-row:last-child { border-bottom: 0; }
+  .kw-term { flex: 0 0 220px; font-weight: 700; font-size: .88rem; color: var(--blue); word-break: break-word; }
+  .kw-term .t { cursor: pointer; }
+  .kw-term .t:hover { text-decoration: underline; }
+  .kw-desc { flex: 1; font-size: .86rem; }
+  input[type=text], input[type=email], input[type=password], textarea, select { font-family: inherit; font-size: .88rem; border: 1px solid var(--border); border-radius: 7px; padding: 8px 10px; width: 100%; }
+  .btn { display: inline-block; background: var(--blue); color: #fff; border: 0; border-radius: 8px; padding: 9px 16px; cursor: pointer; font-family: inherit; font-size: .87rem; font-weight: 700; }
+  .btn:hover { background: var(--blue-light); }
+  .btn.ghost { background: #fff; color: var(--blue); border: 1px solid var(--blue); }
+  .btn.small { padding: 4px 10px; font-size: .76rem; font-weight: 400; }
+  .quiz-opt { display: block; width: 100%; text-align: left; background: #fff; border: 1.5px solid var(--border); border-radius: 10px; padding: 12px 14px; margin: 8px 0; cursor: pointer; font-family: inherit; font-size: .9rem; transition: border-color .1s; }
+  .quiz-opt:hover:not(:disabled) { border-color: var(--blue); }
+  .quiz-opt.correct { border-color: var(--green); background: #f0fdf4; font-weight: 700; }
+  .quiz-opt.wrong { border-color: var(--red); background: #fef2f2; }
+  .quiz-opt:disabled { cursor: default; }
+  .expl { background: #eef4fb; border-left: 4px solid var(--blue); padding: 12px 14px; border-radius: 0 8px 8px 0; margin-top: 12px; font-size: .87rem; }
+  .progress-bar { height: 8px; background: var(--border); border-radius: 99px; overflow: hidden; margin: 10px 0; }
+  .progress-bar > div { height: 100%; background: var(--blue); transition: width .3s; }
+  .score-big { font-size: 2.6rem; font-weight: 800; color: var(--blue); }
+  .check-item { display: flex; align-items: flex-start; gap: 10px; padding: 8px 6px; border-bottom: 1px solid var(--border); cursor: pointer; }
+  .check-item:hover { background: #f8fafc; }
+  .check-item input { margin-top: 4px; }
+  .check-item.done span { text-decoration: line-through; color: var(--gray); }
+  .flex { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .spacer { flex: 1; }
+  .weight-bar { display: flex; height: 26px; border-radius: 8px; overflow: hidden; margin: 12px 0; font-size: .72rem; color: #fff; font-weight: 700; }
+  .weight-bar > div { display: flex; align-items: center; justify-content: center; }
+  .form-row { margin-bottom: 12px; }
+  .form-row label { display: block; font-size: .8rem; font-weight: 700; margin-bottom: 4px; color: var(--gray); }
+  .stat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 12px 0; }
+  .stat { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 14px; text-align: center; }
+  .stat .num { font-size: 1.6rem; font-weight: 800; color: var(--blue); }
+  .stat .lbl { font-size: .76rem; color: var(--gray); }
+  .dom-acc { display: flex; align-items: center; gap: 10px; margin: 6px 0; font-size: .85rem; }
+  .dom-acc .bar { flex: 1; height: 14px; background: var(--border); border-radius: 99px; overflow: hidden; }
+  .dom-acc .bar > div { height: 100%; }
+  .auth-msg { padding: 10px 12px; border-radius: 8px; margin: 10px 0; font-size: .85rem; }
+  .auth-msg.err { background: #fef2f2; color: var(--red); }
+  .auth-msg.ok { background: #f0fdf4; color: var(--green); }
+  #kw-backdrop { display: none; position: fixed; inset: 0; background: rgba(15,23,42,.35); z-index: 40; }
+  #kw-panel { position: fixed; top: 0; right: -400px; width: min(380px, 92vw); height: 100vh; background: #fff;
+    box-shadow: -6px 0 24px rgba(0,0,0,.18); z-index: 50; transition: right .22s ease; padding: 22px; overflow-y: auto; }
+  #kw-panel.open { right: 0; }
+  #kw-backdrop.open { display: block; }
+  @media (max-width: 640px) { .kw-term { flex-basis: 120px; } }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1 onclick="go('home')">📘 CCA-F 시험 준비 가이드</h1>
+    <div class="sub" id="meta-sub"></div>
+  </div>
+  <nav id="nav"></nav>
+</header>
+<main id="app"></main>
+<footer>
+  본 사이트는 학습 목적의 <b>비공식</b> 자료로, Anthropic 공식 <i>Claude Certified Architect – Foundations Exam Guide</i>를 요약·번역해 구성했습니다.<br>
+  Anthropic과 무관하며, 최신 정보는 <a href="https://anthropic.skilljar.com" target="_blank" rel="noopener">anthropic.skilljar.com</a>을 확인하세요.
+</footer>
+
+<div id="kw-backdrop" onclick="closeKwPanel()"></div>
+<aside id="kw-panel"></aside>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="data.js"></script>
+<script src="data_en.js"></script>
+<script src="guide_doc.js"></script>
+<script src="links.js"></script>
+<script>
+const D = window.CCAF_DATA;
+const CFG = window.CCAF_CONFIG || {};
+const LINKS = window.CCAF_LINKS || { defaults: {}, byTerm: {} };
+const $ = (id) => document.getElementById(id);
+const app = $("app");
+const DCOLOR = { D1: "var(--d1)", D2: "var(--d2)", D3: "var(--d3)", D4: "var(--d4)", D5: "var(--d5)", G: "#64748b", "기초": "#64748b" };
+const esc = (s) => String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const QBYID = Object.fromEntries(D.questions.map(q => [q.id, q]));
+const uuid = () => (crypto.randomUUID ? crypto.randomUUID() : Date.now() + "-" + Math.random().toString(36).slice(2));
+
+// ============================================================
+// Storage 추상화: 로컬(localStorage) + 클라우드(Supabase, 선택)
+// ============================================================
+const LS = {
+  get(k, def) { try { return JSON.parse(localStorage.getItem(k)) ?? def; } catch { return def; } },
+  set(k, v) { localStorage.setItem(k, JSON.stringify(v)); }
+};
+
+const CLOUD_ENABLED = !!(CFG.SUPABASE_URL && CFG.SUPABASE_ANON_KEY && window.supabase);
+let sb = null, currentUser = null;
+
+const Store = {
+  async saveAttempt(a) {
+    const list = LS.get("ccaf_attempts", []);
+    list.push(a); LS.set("ccaf_attempts", list);
+    if (currentUser) await this._push([a]);
+  },
+  async getAttempts() {
+    if (currentUser) {
+      const { data, error } = await sb.from("quiz_attempts")
+        .select("local_id, taken_at, domain_filter, source_filter, score, total, details")
+        .order("taken_at", { ascending: false }).limit(300);
+      if (!error && data) return data.map(r => ({
+        id: r.local_id, at: r.taken_at, domain: r.domain_filter, source: r.source_filter,
+        score: r.score, total: r.total, details: r.details
+      }));
+    }
+    return LS.get("ccaf_attempts", []).slice().reverse();
+  },
+  async _push(attempts) {
+    if (!currentUser || !attempts.length) return;
+    const rows = attempts.map(a => ({
+      user_id: currentUser.id, local_id: a.id, taken_at: a.at,
+      domain_filter: a.domain, source_filter: a.source,
+      score: a.score, total: a.total, details: a.details
+    }));
+    const { error } = await sb.from("quiz_attempts").upsert(rows, { onConflict: "user_id,local_id" });
+    if (error) console.warn("sync 실패:", error.message);
+  },
+  async syncLocalToCloud() {
+    await this._push(LS.get("ccaf_attempts", []));
+  },
+  async getChecklist() {
+    if (currentUser) {
+      const { data } = await sb.from("user_state").select("checklist").eq("user_id", currentUser.id).maybeSingle();
+      if (data) {
+        const merged = [...new Set([...(data.checklist || []), ...LS.get("ccaf_checklist", [])])];
+        LS.set("ccaf_checklist", merged);
+        return merged;
+      }
+    }
+    return LS.get("ccaf_checklist", []);
+  },
+  async setChecklist(done) {
+    LS.set("ccaf_checklist", done);
+    if (currentUser)
+      await sb.from("user_state").upsert({ user_id: currentUser.id, checklist: done, updated_at: new Date().toISOString() });
+  }
+};
+
+async function initAuth() {
+  if (!CLOUD_ENABLED) return;
+  sb = window.supabase.createClient(CFG.SUPABASE_URL, CFG.SUPABASE_ANON_KEY);
+  const { data: { session } } = await sb.auth.getSession();
+  currentUser = session?.user || null;
+  sb.auth.onAuthStateChange(async (_ev, session2) => {
+    const wasLoggedOut = !currentUser;
+    currentUser = session2?.user || null;
+    if (currentUser && wasLoggedOut) await Store.syncLocalToCloud();
+    render();
+  });
+  if (currentUser) await Store.syncLocalToCloud();
+}
+
+// ============================================================
+// 키워드 위키 (읽기 전용)
+// ============================================================
+function findKeyword(term, prefDomain) {
+  const order = prefDomain ? [prefDomain, ...D.domains.map(d => d.id).filter(x => x !== prefDomain)]
+                           : D.domains.map(d => d.id);
+  for (const did of order) {
+    const dom = D.domains.find(d => d.id === did);
+    const hit = dom.keywords.find(k => k.term === term);
+    if (hit) return { ...hit, domain: did };
+  }
+  return null;
+}
+const kwBadge = (term, prefDomain) =>
+  `<span class="badge kwlink" style="background:var(--blue-light);font-weight:400"
+     onclick="openKwPanel(decodeURIComponent('${encodeURIComponent(prefDomain)}'),decodeURIComponent('${encodeURIComponent(term)}'))">${esc(term)}</span>`;
+
+function openKwPanel(prefDomain, term) {
+  const k = findKeyword(term, prefDomain);
+  const panel = $("kw-panel");
+  if (!k) {
+    panel.innerHTML = `<div class="flex"><h2>${esc(term)}</h2><div class="spacer"></div>
+      <button class="btn ghost small" onclick="closeKwPanel()">✕ 닫기</button></div>
+      <p class="muted">키워드 사전에 등록되지 않은 용어입니다.</p>`;
+  } else {
+    panel.innerHTML = `
+      <div class="flex"><span class="badge" style="background:${DCOLOR[k.domain]}">${k.domain}</span><div class="spacer"></div>
+        <button class="btn ghost small" onclick="closeKwPanel()">✕ 닫기</button></div>
+      <h2 style="margin:10px 0">${esc(k.term)}</h2>
+      <p style="font-size:.9rem">${esc(k.desc)}</p>
+      <div style="margin-top:16px">
+        <button class="btn" onclick="closeKwPanel();go('kw','${k.domain}/${encodeURIComponent(k.term)}')">📖 전용 페이지에서 자세히 →</button>
+      </div>`;
+  }
+  panel.classList.add("open"); $("kw-backdrop").classList.add("open");
+}
+function closeKwPanel() {
+  $("kw-panel").classList.remove("open"); $("kw-backdrop").classList.remove("open");
+}
+
+function kwTokens(term) {
+  return term.split(/\/| vs /).map(s => s.trim()).filter(s => s.length >= 3);
+}
+function relatedQuestions(term) {
+  const toks = kwTokens(term).map(t => t.toLowerCase());
+  return D.questions.filter(q => {
+    const text = (q.q + " " + q.options.join(" ") + " " + q.expl).toLowerCase();
+    return toks.some(t => text.includes(t));
+  });
+}
+function caseAppearances(term) {
+  const out = [];
+  D.domains.forEach(d => (d.cases || []).forEach(c =>
+    (c.flow || []).forEach(f => {
+      if ((f.kws || []).includes(term)) out.push({ domain: d.id, title: c.title, step: f.step });
+    })));
+  return out;
+}
+
+function vKwPage(arg) {
+  closeKwPanel();
+  const slash = arg.indexOf("/");
+  const domainId = arg.slice(0, slash);
+  const term = decodeURIComponent(arg.slice(slash + 1));
+  const k = findKeyword(term, domainId);
+  if (!k) { app.innerHTML = `<div class="card"><h2>${esc(term)}</h2><p>등록되지 않은 키워드입니다.</p>
+    <button class="btn ghost" onclick="history.back()">← 뒤로</button></div>`; return; }
+  const dom = D.domains.find(d => d.id === k.domain);
+  const apps = caseAppearances(k.term);
+  const qs = relatedQuestions(k.term);
+  const links = LINKS.byTerm[k.term] || LINKS.defaults[k.domain] || [];
+  const siblings = dom.keywords.filter(x => x.term !== k.term);
+  app.innerHTML = `
+  <div class="card" style="border-left:5px solid ${DCOLOR[k.domain]}">
+    <div class="flex">
+      <button class="btn ghost small" onclick="history.back()">← 뒤로</button>
+      <span class="badge" style="background:${DCOLOR[k.domain]}">${k.domain} · ${esc(dom.name)}${dom.weight ? ` (${dom.weight}%)` : ""}</span>
+      <div class="spacer"></div>
+      <button class="btn ghost small" onclick="go('domains','${k.domain}')">도메인 페이지</button>
+    </div>
+    <h2 style="font-size:1.5rem;margin:12px 0 8px">${esc(k.term)}</h2>
+    <p style="font-size:.95rem">${esc(k.desc)}</p>
+  </div>
+  <div class="card"><h2>💡 구현 사례 속 등장 (${apps.length})</h2>
+    ${apps.length ? apps.map(a => `<div class="kw-row">
+      <div class="kw-term"><span class="badge kwlink" style="background:${DCOLOR[a.domain]}" onclick="go('domains','${a.domain}')">${a.domain}</span><br>${esc(a.title)}</div>
+      <div class="kw-desc">${esc(a.step)}</div></div>`).join("")
+      : `<p class="muted">이 키워드가 사용된 구현 사례가 아직 없습니다.</p>`}
+  </div>
+  <div class="card"><h2>✏️ 관련 연습문제 (${qs.length})</h2>
+    ${qs.length ? qs.map(q => `<div class="kw-row">
+      <div class="kw-term"><span class="badge" style="background:${DCOLOR[q.domain]}">${q.domain}</span>
+        <span class="badge" style="background:${q.source === "official" ? "#475569" : "var(--green)"}">${q.source === "official" ? "공식" : "자체"}</span></div>
+      <div class="kw-desc"><b>${esc(q.q)}</b><br><span class="muted">정답: ${esc(q.options[q.answer])}</span></div></div>`).join("")
+      : `<p class="muted">본문에 이 용어가 직접 등장하는 문항이 없습니다.</p>`}
+    <div style="margin-top:10px"><button class="btn ghost small" onclick="go('quiz')">퀴즈로 이동 →</button></div>
+  </div>
+  <div class="card"><h2>🔗 심화 학습 링크 (공식 문서)</h2>
+    ${links.map(l => `<div class="kw-row"><div style="flex:0 0 20px">📄</div>
+      <div class="kw-desc"><a href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)}</a>
+        <span class="muted"> — ${esc(l.url)}</span></div></div>`).join("")}
+  </div>
+  <div class="card"><h2>🗂️ ${k.domain}의 다른 키워드</h2>
+    ${siblings.map(s => `<span class="chip" onclick="go('kw','${k.domain}/${encodeURIComponent(s.term)}')">${esc(s.term)}</span>`).join("")}
+  </div>`;
+}
+
+// ============================================================
+// 라우팅
+// ============================================================
+const ROUTES = [
+  { id: "home", label: "🏠 홈" },
+  { id: "overview", label: "개론·준비사항" },
+  { id: "guidedoc", label: "시험가이드 공식문서" },
+  { id: "domains", label: "5 도메인·키워드" },
+  { id: "quiz", label: "연습문제" },
+  { id: "records", label: "내 기록" },
+  { id: "strategy", label: "학습전략·체크리스트" },
+];
+function go(route, arg) { location.hash = arg ? route + "/" + arg : route; }
+window.addEventListener("hashchange", render);
+
+function render() {
+  const seg = (location.hash.replace(/^#/, "") || "home").split("/");
+  const route = seg[0], arg = seg.slice(1).join("/");
+  closeKwPanel();
+  const authBtn = !CLOUD_ENABLED ? "" : currentUser
+    ? `<button onclick="doLogout()" title="${esc(currentUser.email || "")}">↪ 로그아웃</button>`
+    : `<button class="${route === "login" ? "active" : ""}" onclick="go('login')">🔑 로그인</button>`;
+  $("nav").innerHTML = ROUTES.map(r =>
+    `<button class="${r.id === route ? "active" : ""}" onclick="go('${r.id}')">${r.label}</button>`).join("") + authBtn;
+  $("meta-sub").textContent = D.meta.subtitle + (currentUser ? " · " + (currentUser.email || "로그인됨") : CLOUD_ENABLED ? "" : " · 로컬 모드");
+  const views = { home: vHome, overview: vOverview, guidedoc: vGuideDoc, domains: vDomains, quiz: vQuiz, records: vRecords, strategy: vStrategy, login: vLogin, kw: vKwPage };
+  (views[route] || vHome)(arg);
+  window.scrollTo(0, 0);
+}
+
+// ---------- GUIDE DOC (공식 Exam Guide 한국어 요약 번역) ----------
+function vGuideDoc() {
+  const G = window.CCAF_GUIDE_DOC;
+  if (!G) { app.innerHTML = `<div class="card"><h2>시험가이드 공식문서</h2><p>guide_doc.js가 로드되지 않았습니다.</p></div>`; return; }
+  app.innerHTML = `
+  <div class="card">
+    <h2>📜 ${esc(G.title)}</h2>
+    <p class="muted">${esc(G.subtitle)}</p>
+    <p style="margin-top:8px;padding:10px;border-radius:8px;background:rgba(200,160,0,.12)">⚠️ ${esc(G.notice)}</p>
+  </div>
+  ${G.sections.map(s => `<div class="card"><h2>${esc(s.h)}</h2>${s.body}</div>`).join("")}`;
+}
+
+// ---------- HOME ----------
+function vHome() {
+  const caseCount = D.domains.reduce((a, d) => a + (d.cases || []).length, 0);
+  app.innerHTML = `
+  <div class="card" style="background:linear-gradient(120deg,#1F4E79,#2E6DA4);color:#fff;border:0">
+    <h2 style="color:#fff">Claude Certified Architect – Foundations</h2>
+    <p style="font-size:.92rem;opacity:.92">60문항 · 120분 · 합격선 720/1000 · 5개 도메인 · 시나리오 기반</p>
+    <div class="weight-bar">${D.domains.filter(d => d.weight > 0).map(d =>
+      `<div style="width:${d.weight}%;background:${DCOLOR[d.id]}" title="${d.name} ${d.weight}%">${d.id} ${d.weight}%</div>`).join("")}</div>
+    <p style="font-size:.8rem;opacity:.8">기준: 공식 Exam Guide ${D.meta.examGuideVersion} · 비공식 학습 자료</p>
+  </div>
+  <div class="home-grid">
+    <div class="menu-card" onclick="go('overview')"><div class="icon">📋</div><h3>CCAF 개론과 준비사항</h3><p>시험 정보, 목표 응시자 요건, 6개 시나리오, Claude Platform 101 매핑</p></div>
+    <div class="menu-card" onclick="go('guidedoc')"><div class="icon">📜</div><h3>시험가이드 공식문서</h3><p>공식 Exam Guide v0.2 한국어 요약 번역 — 도메인별 태스크, 출제 범위, 준비 권장사항</p></div>
+    <div class="menu-card" onclick="go('domains')"><div class="icon">🗂️</div><h3>5 도메인 · 키워드</h3><p>구현 사례 ${caseCount}개 + 키워드 ${D.domains.reduce((a, d) => a + d.keywords.length, 0)}개 (일반 용어 포함) — 클릭 시 위키 페이지</p></div>
+    <div class="menu-card" onclick="go('quiz')"><div class="icon">✏️</div><h3>연습문제</h3><p>인터랙티브 퀴즈 ${D.questions.length}문항 — 즉시 채점·해설, 기록 저장</p></div>
+    <div class="menu-card" onclick="go('records')"><div class="icon">📈</div><h3>내 기록</h3><p>점수 추이, 도메인별 정답률, 오답노트${CLOUD_ENABLED ? " (로그인 시 기기 간 동기화)" : ""}</p></div>
+    <div class="menu-card" onclick="go('strategy')"><div class="icon">🎯</div><h3>학습전략 · 체크리스트</h3><p>공식 권장 실습, 응시 팁, 출제 제외 범위, 진행 체크리스트</p></div>
+  </div>`;
+}
+
+// ---------- OVERVIEW ----------
+function vOverview() {
+  app.innerHTML = `
+  <div class="card"><h2>CCA-F 개론</h2>
+    <p style="font-size:.92rem">${esc(D.overview.intro)}</p>
+    <div class="notice">⚠️ ${esc(D.overview.notice)}</div>
+    <table><tr><th style="width:30%">항목</th><th>내용</th></tr>
+      ${D.overview.examTable.map(([k, v]) => `<tr><td><b>${esc(k)}</b></td><td>${esc(v)}</td></tr>`).join("")}</table>
+  </div>
+  <div class="card"><h2>목표 응시자 요건 (준비사항)</h2>
+    ${D.overview.prerequisites.map(x => `<div class="kw-row"><div style="flex:0 0 20px">✔️</div><div class="kw-desc">${esc(x)}</div></div>`).join("")}
+  </div>
+  <div class="card"><h2>시나리오 6종 (4개 무작위 출제)</h2>
+    ${D.overview.scenarios.map(s => `<div class="kw-row">
+      <div class="kw-term">${esc(s.name)}<br>${s.domains.map(d => `<span class="badge" style="background:${DCOLOR[d]}">${d}</span>`).join("")}</div>
+      <div class="kw-desc">${esc(s.desc)}</div></div>`).join("")}
+  </div>
+  <div class="card"><h2>Claude Platform 101 → 도메인 매핑</h2>
+    <p class="muted">anthropic.skilljar.com/claude-platform-101 의 각 레슨이 뒷받침하는 시험 도메인</p>
+    <table><tr><th style="width:32%">레슨</th><th style="width:13%">도메인</th><th>학습 포인트</th></tr>
+      ${D.overview.course101.map(c => `<tr><td><b>${esc(c.lesson)}</b></td><td>${esc(c.domain)}</td><td>${esc(c.point)}</td></tr>`).join("")}</table>
+  </div>`;
+}
+
+// ---------- DOMAINS (읽기 전용) ----------
+let caseSel = {};
+function caseHtml(c, domainId) {
+  return `
+    <h3 style="margin-top:6px">${esc(c.title)}</h3>
+    <p style="font-size:.88rem"><b>📌 상황</b> — ${esc(c.situation)}</p>
+    <div class="expl" style="margin:10px 0"><b>이 도메인이 하는 일</b> — ${esc(c.approach)}</div>
+    <ol style="margin:10px 0 10px 20px">
+      ${(c.flow || []).map(f => `<li style="font-size:.88rem;margin-bottom:8px">${esc(f.step)}
+        ${(f.kws || []).map(k => kwBadge(k, domainId)).join(" ")}</li>`).join("")}
+    </ol>
+    <p style="font-size:.88rem"><b>✅ 결과</b> — ${esc(c.outcome)}</p>
+    <p class="muted" style="margin-top:6px">🔍 파란 키워드 배지를 클릭하면 정의(사이드 패널)와 전용 위키 페이지를 볼 수 있습니다.</p>`;
+}
+function vDomains(arg) {
+  const cur = arg || "D1";
+  const dom = D.domains.find(d => d.id === cur);
+  const cases = dom.cases || [];
+  const ci = Math.min(caseSel[cur] || 0, Math.max(cases.length - 1, 0));
+  app.innerHTML = `
+  <div class="card">
+    <h2>5 도메인 · 키워드</h2>
+    <div class="tabs">${D.domains.map(d =>
+      `<button class="${d.id === cur ? "active" : ""}" style="${d.id === cur ? "background:" + DCOLOR[d.id] + ";border-color:" + DCOLOR[d.id] : ""}" onclick="go('domains','${d.id}')">${d.id}${d.weight ? ` (${d.weight}%)` : ""}</button>`).join("")}</div>
+    <h3 style="color:${DCOLOR[cur]}">${esc(dom.name)}${dom.weight ? ` — ${dom.weight}%` : ""}</h3>
+    <p class="muted">${esc(dom.summary)}</p>
+  </div>
+  ${cases.length ? `
+  <div class="card" style="border-left:5px solid ${DCOLOR[cur]}">
+    <div class="flex"><h2 style="margin:0">💡 구현 사례로 이해하기</h2><div class="spacer"></div>
+      ${cases.length > 1 ? `<select style="width:auto" onchange="caseSel['${cur}']=+this.value;vDomains('${cur}')">
+        ${cases.map((c, i) => `<option value="${i}" ${i === ci ? "selected" : ""}>${esc(c.title)}</option>`).join("")}</select>` : ""}
+    </div>
+    ${caseHtml(cases[ci], cur)}
+  </div>` : ""}
+  <div class="card">
+    <h3 style="margin-top:0">핵심 키워드 (${dom.keywords.length}개) <span class="muted" style="font-weight:400">— 용어를 클릭하면 위키 페이지로 이동</span></h3>
+    <div style="margin:10px 0"><input type="text" id="kw-search" placeholder="🔍 키워드 검색..." oninput="filterKw()"></div>
+    <div id="kw-list">${dom.keywords.map(k =>
+      `<div class="kw-row" data-text="${esc((k.term + " " + k.desc).toLowerCase())}">
+        <div class="kw-term"><span class="t" onclick="go('kw','${cur}/${encodeURIComponent(k.term)}')">${esc(k.term)} 📖</span></div>
+        <div class="kw-desc">${esc(k.desc)}</div></div>`).join("")}</div>
+  </div>`;
+}
+function filterKw() {
+  const q = $("kw-search").value.toLowerCase();
+  document.querySelectorAll("#kw-list .kw-row").forEach(r =>
+    r.style.display = r.dataset.text.includes(q) ? "" : "none");
+}
+
+// ---------- QUIZ ----------
+let quiz = null;
+function vQuiz() {
+  if (quiz && !quiz.finished) return renderQuizQuestion();
+  app.innerHTML = `
+  <div class="card"><h2>연습문제 (인터랙티브 퀴즈)</h2>
+    <p class="muted">보기를 클릭하면 즉시 채점되고 해설이 표시됩니다. 보기 순서는 매번 섞이며, 결과는 '내 기록'에 저장됩니다.</p>
+    <h3>출제 범위 선택</h3>
+    <div class="form-row"><label>도메인</label><select id="q-domain">
+      <option value="all">전체 도메인</option>
+      ${D.domains.filter(d => d.weight > 0).map(d => `<option value="${d.id}">${d.id} — ${esc(d.name)}</option>`).join("")}</select></div>
+    <div class="form-row"><label>출처</label><select id="q-source">
+      <option value="all">전체</option>
+      <option value="custom">자체 제작 문항</option>
+      <option value="official">공식 샘플 문항 (한국어 번역)</option></select></div>
+    <button class="btn" onclick="startQuiz()">퀴즈 시작 ▶</button>
+    <button class="btn ghost" onclick="startWrongQuiz()">📕 오답만 다시 풀기</button>
+  </div>`;
+}
+async function startWrongQuiz() {
+  const attempts = await Store.getAttempts();
+  const wrongIds = [...new Set(attempts.flatMap(a => (a.details || []).filter(d => !d.ok).map(d => d.id)))]
+    .filter(id => {
+      for (const a of attempts) {
+        const hit = (a.details || []).find(d => d.id === id);
+        if (hit) return !hit.ok;
+      }
+      return true;
+    });
+  const items = wrongIds.map(id => QBYID[id]).filter(Boolean);
+  if (!items.length) { alert("다시 풀 오답이 없습니다. 먼저 퀴즈를 풀어보세요!"); return; }
+  launchQuiz(items, "wrong", "wrong");
+}
+function startQuiz() {
+  const dom = $("q-domain").value, src = $("q-source").value;
+  const items = D.questions.filter(q => (dom === "all" || q.domain === dom) && (src === "all" || q.source === src));
+  if (!items.length) { alert("해당 조건의 문항이 없습니다."); return; }
+  launchQuiz(items, dom, src);
+}
+function launchQuiz(items, dom, src) {
+  const prepared = items.map(q => {
+    const order = [0,1,2,3].sort(() => Math.random() - .5);
+    return { ...q, order, correctPos: order.indexOf(q.answer) };
+  }).sort(() => Math.random() - .5);
+  quiz = { items: prepared, i: 0, score: 0, answered: false, finished: false, picks: [], picked: null, en: false, domain: dom, source: src };
+  renderQuizQuestion();
+}
+function renderQuizQuestion() {
+  const q = quiz.items[quiz.i];
+  const en = (window.CCAF_EN || {})[q.id];
+  const useEn = !!(quiz.en && en);
+  const t = useEn ? en : q;
+  const scen = useEn && en.scenario ? en.scenario : q.scenario;
+  const answered = quiz.answered, picked = quiz.picked;
+  app.innerHTML = `
+  <div class="card">
+    <div class="flex"><h2>문제 ${quiz.i + 1} / ${quiz.items.length}</h2><div class="spacer"></div>
+      <span class="badge" style="background:${DCOLOR[q.domain]}">${q.domain}</span>
+      <span class="badge" style="background:${q.source === "official" ? "#475569" : "var(--green)"}">${q.source === "official" ? "공식 샘플" : "자체 제작"}</span>
+      <button class="btn ghost small" onclick="if(confirm('퀴즈를 중단할까요? (기록되지 않습니다)')){quiz=null;vQuiz()}">중단</button></div>
+    <div class="progress-bar"><div style="width:${(quiz.i / quiz.items.length) * 100}%"></div></div>
+    ${scen ? `<p class="muted">${useEn ? "Scenario" : "시나리오"}: ${esc(scen)}</p>` : ""}
+    <p style="font-size:.95rem;margin:12px 0"><b>${esc(t.q)}</b></p>
+    <div id="opts">${q.order.map((orig, pos) =>
+      `<button class="quiz-opt${answered ? (pos === q.correctPos ? " correct" : pos === picked ? " wrong" : "") : ""}" id="opt-${pos}" ${answered ? "disabled" : ""} onclick="pickOption(${pos})">${"ABCD"[pos]}) ${esc(t.options[orig])}</button>`).join("")}</div>
+    <div id="feedback">${answered ? quizFeedbackHtml(q, t, picked, useEn) : ""}</div>
+    ${en ? `<div style="margin-top:10px;text-align:right"><button class="btn ghost small" onclick="toggleQuizLang()">${useEn ? "🇰🇷 한국어로 보기" : "🇺🇸 영어로 보기 (View in English)"}</button></div>` : ""}
+  </div>`;
+}
+function quizFeedbackHtml(q, t, picked, useEn) {
+  const ok = picked === q.correctPos;
+  return `<div class="expl"><b style="color:${ok ? "var(--green)" : "var(--red)"}">${ok ? (useEn ? "⭕ Correct!" : "⭕ 정답!") : (useEn ? "❌ Incorrect" : "❌ 오답")}</b> — ${esc(t.expl)}</div>
+    <div style="margin-top:12px"><button class="btn" onclick="nextQuestion()">${quiz.i + 1 < quiz.items.length ? (useEn ? "Next question →" : "다음 문제 →") : (useEn ? "See results 🏁" : "결과 보기 🏁")}</button></div>`;
+}
+function toggleQuizLang() { quiz.en = !quiz.en; renderQuizQuestion(); }
+function pickOption(pos) {
+  if (quiz.answered) return;
+  quiz.answered = true; quiz.picked = pos;
+  const q = quiz.items[quiz.i];
+  const ok = pos === q.correctPos;
+  if (ok) quiz.score++;
+  quiz.picks.push({ id: q.id, ok, picked: q.order[pos] });
+  renderQuizQuestion();
+}
+async function nextQuestion() {
+  quiz.i++; quiz.answered = false; quiz.picked = null;
+  if (quiz.i < quiz.items.length) return renderQuizQuestion();
+  quiz.finished = true;
+  const { score, items, picks, domain, source } = quiz;
+  await Store.saveAttempt({
+    id: uuid(), at: new Date().toISOString(),
+    domain, source, score, total: items.length, details: picks
+  });
+  const pct = Math.round((score / items.length) * 100);
+  const wrong = picks.filter(p => !p.ok).map(p => QBYID[p.id]);
+  app.innerHTML = `
+  <div class="card" style="text-align:center">
+    <h2>퀴즈 결과</h2>
+    <div class="score-big">${score} / ${items.length}</div>
+    <p style="font-size:1.1rem">${pct}% ${pct >= 90 ? "— 훌륭합니다! 실전 준비 완료 수준 🎉" : pct >= 70 ? "— 합격권입니다. 오답 도메인을 보강하세요." : "— 키워드 정리부터 다시 복습을 권합니다."}</p>
+    <p class="muted">기록이 저장되었습니다 → '내 기록'에서 추이를 확인하세요${currentUser ? "" : CLOUD_ENABLED ? " (로그인하면 기기 간 동기화)" : ""}</p>
+    <div style="margin-top:14px"><button class="btn" onclick="quiz=null;vQuiz()">다시 풀기</button>
+      <button class="btn ghost" onclick="go('records')">내 기록 보기</button></div>
+  </div>
+  ${wrong.length ? `<div class="card"><h2>오답 복습 (${wrong.length}문항)</h2>
+    ${wrong.map(q => `<div class="kw-row"><div class="kw-term"><span class="badge" style="background:${DCOLOR[q.domain]}">${q.domain}</span></div>
+      <div class="kw-desc"><b>${esc(q.q)}</b><br>정답: ${esc(q.options[q.answer])}<br><span class="muted">${esc(q.expl)}</span></div></div>`).join("")}</div>` : ""}`;
+}
+
+// ---------- RECORDS ----------
+async function vRecords() {
+  app.innerHTML = `<div class="card"><h2>내 기록</h2><p class="muted">불러오는 중...</p></div>`;
+  const attempts = await Store.getAttempts();
+  if (!attempts.length) {
+    app.innerHTML = `<div class="card"><h2>내 기록</h2>
+      <p>아직 풀이 기록이 없습니다. 연습문제를 풀면 자동으로 기록됩니다.</p>
+      <button class="btn" onclick="go('quiz')">연습문제 풀러 가기 ▶</button></div>`;
+    return;
+  }
+  const totalQ = attempts.reduce((a, x) => a + x.total, 0);
+  const totalOk = attempts.reduce((a, x) => a + x.score, 0);
+  const best = Math.max(...attempts.map(a => Math.round(a.score / a.total * 100)));
+  const domStat = {};
+  const missCount = {};
+  const latestOk = {};
+  attempts.slice().reverse().forEach(a => (a.details || []).forEach(d => {
+    const q = QBYID[d.id]; if (!q) return;
+    domStat[q.domain] = domStat[q.domain] || { ok: 0, n: 0 };
+    domStat[q.domain].n++; if (d.ok) domStat[q.domain].ok++;
+    if (!d.ok) missCount[d.id] = (missCount[d.id] || 0) + 1;
+    latestOk[d.id] = d.ok;
+  }));
+  const wrongNow = Object.keys(latestOk).filter(id => !latestOk[id]).map(id => QBYID[id]).filter(Boolean);
+  const accColor = (p) => p >= 80 ? "var(--green)" : p >= 60 ? "#d97706" : "var(--red)";
+  const labelOf = (a) => (a.domain === "wrong" ? "오답 재풀이" : a.domain === "all" ? "전체" : a.domain) +
+    (a.source && a.source !== "all" && a.source !== "wrong" ? " · " + (a.source === "official" ? "공식" : "자체") : "");
+  app.innerHTML = `
+  <div class="card"><h2>내 기록 ${currentUser ? `<span class="badge" style="background:var(--green)">☁ 동기화 중</span>` : `<span class="badge" style="background:#64748b">이 브라우저에만 저장</span>`}</h2>
+    <div class="stat-grid">
+      <div class="stat"><div class="num">${attempts.length}</div><div class="lbl">응시 횟수</div></div>
+      <div class="stat"><div class="num">${totalQ ? Math.round(totalOk / totalQ * 100) : 0}%</div><div class="lbl">누적 정답률</div></div>
+      <div class="stat"><div class="num">${best}%</div><div class="lbl">최고 점수</div></div>
+      <div class="stat"><div class="num">${wrongNow.length}</div><div class="lbl">미해결 오답</div></div>
+    </div>
+    <h3>도메인별 정답률</h3>
+    ${D.domains.filter(d => d.weight > 0).map(d => {
+      const s = domStat[d.id];
+      const p = s ? Math.round(s.ok / s.n * 100) : null;
+      return `<div class="dom-acc"><span style="flex:0 0 200px"><span class="badge" style="background:${DCOLOR[d.id]}">${d.id}</span>${esc(d.name)}</span>
+        <div class="bar"><div style="width:${p ?? 0}%;background:${p === null ? "var(--border)" : accColor(p)}"></div></div>
+        <b style="flex:0 0 60px;text-align:right">${p === null ? "—" : p + "% (" + s.n + ")"}</b></div>`;
+    }).join("")}
+  </div>
+  <div class="card"><h2>응시 이력 (최근 20회)</h2>
+    <table><tr><th>일시</th><th>범위</th><th>점수</th><th>정답률</th></tr>
+    ${attempts.slice(0, 20).map(a => {
+      const p = Math.round(a.score / a.total * 100);
+      return `<tr><td>${esc((a.at || "").replace("T", " ").slice(0, 16))}</td><td>${esc(labelOf(a))}</td>
+        <td>${a.score}/${a.total}</td><td><b style="color:${accColor(p)}">${p}%</b></td></tr>`;
+    }).join("")}</table>
+  </div>
+  <div class="card"><h2>오답노트 (미해결 ${wrongNow.length}문항)</h2>
+    ${wrongNow.length ? `
+      <p class="muted">가장 최근 풀이에서 틀린 문항입니다. 다시 맞히면 목록에서 사라집니다.</p>
+      <div style="margin-bottom:10px"><button class="btn" onclick="startWrongQuiz()">📕 오답만 다시 풀기 ▶</button></div>
+      ${wrongNow.map(q => `<div class="kw-row">
+        <div class="kw-term"><span class="badge" style="background:${DCOLOR[q.domain]}">${q.domain}</span>${missCount[q.id] > 1 ? `<br><span class="muted">누적 ${missCount[q.id]}회 오답</span>` : ""}</div>
+        <div class="kw-desc"><b>${esc(q.q)}</b><br>정답: ${esc(q.options[q.answer])}<br><span class="muted">${esc(q.expl)}</span></div></div>`).join("")}`
+      : `<p>미해결 오답이 없습니다. 👏</p>`}
+  </div>`;
+}
+
+// ---------- LOGIN ----------
+function vLogin() {
+  if (!CLOUD_ENABLED) { go("home"); return; }
+  if (currentUser) { go("records"); return; }
+  app.innerHTML = `
+  <div class="card" style="max-width:440px;margin:0 auto">
+    <h2>🔑 로그인 / 회원가입</h2>
+    <p class="muted">로그인하면 풀이 기록과 체크리스트가 계정에 저장되어 어느 기기에서든 이어서 학습할 수 있습니다. 이 브라우저의 기존 기록은 로그인 시 자동 병합됩니다.</p>
+    <div id="auth-msg"></div>
+    <div class="form-row"><label>이메일</label><input type="email" id="auth-email" placeholder="you@example.com"></div>
+    <div class="form-row"><label>비밀번호 (6자 이상)</label><input type="password" id="auth-pw"></div>
+    <div class="flex">
+      <button class="btn" onclick="doLogin()">로그인</button>
+      <button class="btn ghost" onclick="doSignup()">회원가입</button>
+    </div>
+  </div>`;
+}
+function authMsg(text, ok) { $("auth-msg").innerHTML = `<div class="auth-msg ${ok ? "ok" : "err"}">${esc(text)}</div>`; }
+async function doLogin() {
+  const { error } = await sb.auth.signInWithPassword({ email: $("auth-email").value.trim(), password: $("auth-pw").value });
+  if (error) authMsg("로그인 실패: " + error.message, false);
+  else go("records");
+}
+async function doSignup() {
+  const { error } = await sb.auth.signUp({ email: $("auth-email").value.trim(), password: $("auth-pw").value });
+  if (error) authMsg("가입 실패: " + error.message, false);
+  else authMsg("가입 완료! 확인 이메일이 발송되었을 수 있습니다. 이메일 확인 후 로그인하세요.", true);
+}
+async function doLogout() {
+  await sb.auth.signOut();
+  currentUser = null; render();
+}
+
+// ---------- STRATEGY ----------
+async function vStrategy() {
+  const done = await Store.getChecklist();
+  const pct = Math.round((done.length / D.strategy.checklist.length) * 100);
+  app.innerHTML = `
+  <div class="card"><h2>진행 체크리스트 ${currentUser ? '<span class="badge" style="background:var(--green)">☁ 동기화 중</span>' : ""}</h2>
+    <div class="flex"><div class="progress-bar" style="flex:1"><div style="width:${pct}%"></div></div><b>${pct}%</b></div>
+    ${D.strategy.checklist.map((c, i) => `
+      <label class="check-item ${done.includes(i) ? "done" : ""}">
+        <input type="checkbox" ${done.includes(i) ? "checked" : ""} onchange="toggleCheck(${i})"><span>${esc(c)}</span></label>`).join("")}
+  </div>
+  <div class="card"><h2>공식 권장 실습</h2>
+    ${D.strategy.exercises.map(e => `<div class="kw-row">
+      <div class="kw-term">${esc(e.title)}<br>${e.domains.map(d => `<span class="badge" style="background:${DCOLOR[d]}">${d}</span>`).join("")}</div>
+      <div class="kw-desc">${esc(e.desc)}</div></div>`).join("")}
+  </div>
+  <div class="card"><h2>응시 팁</h2>
+    ${D.strategy.tips.map(t => `<div class="kw-row"><div style="flex:0 0 20px">💡</div><div class="kw-desc">${esc(t)}</div></div>`).join("")}
+  </div>
+  <div class="card"><h2>출제 제외 (Out-of-Scope)</h2>
+    <p style="font-size:.88rem">${esc(D.strategy.outOfScope)}</p>
+  </div>`;
+}
+async function toggleCheck(i) {
+  let done = LS.get("ccaf_checklist", []);
+  done = done.includes(i) ? done.filter(x => x !== i) : [...done, i];
+  await Store.setChecklist(done);
+  vStrategy();
+}
+
+initAuth().finally(render);
+</script>
+</body>
+</html>
